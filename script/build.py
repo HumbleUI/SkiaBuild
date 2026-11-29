@@ -2,6 +2,18 @@
 
 import common, os, re, subprocess, sys
 
+# LLVM bundled with Visual Studio always matches its STL headers,
+# standalone LLVM can lag behind and fail with STL1000
+def windows_clang_win(machine):
+  vswhere = os.path.join(os.environ.get('ProgramFiles(x86)', 'C:/Program Files (x86)'), 'Microsoft Visual Studio/Installer/vswhere.exe')
+  vs_dir = subprocess.check_output([vswhere, '-latest', '-products', '*',
+                                    '-requires', 'Microsoft.VisualStudio.Component.VC.Llvm.Clang',
+                                    '-property', 'installationPath'], text=True).strip()
+  if not vs_dir:
+    raise Exception('Visual Studio with "C++ Clang tools for Windows" component not found')
+  llvm_arch = {'x64': 'x64', 'arm64': 'ARM64'}[machine]
+  return os.path.join(vs_dir, 'VC/Tools/Llvm', llvm_arch).replace('\\', '/')
+
 def main():
   os.chdir(f'{common.basedir}/skia')
 
@@ -72,7 +84,7 @@ def main():
       'skia_use_direct3d=true',
       'extra_cflags=["-DSK_FONT_HOST_USE_SYSTEM_SETTINGS"]',
       'skia_use_vulkan=true',
-      'clang_win="C:/Program Files/LLVM"',
+      'clang_win="' + windows_clang_win(machine) + '"',
     ]
   elif 'android' == system:  
     args += [  
