@@ -58,7 +58,9 @@ def main():
       args += ['extra_cflags=["-mmacosx-version-min=10.13"]']
   elif 'linux' == system:
     args += [
-      'skia_use_system_freetype2=true',
+      # Bundled, not system: system FreeType >= 2.13 changed COLRv1 struct
+      # layouts without a soname bump https://github.com/HumbleUI/SkiaBuild/issues/19
+      'skia_use_system_freetype2=false',
       # 'skia_enable_gpu=true',
       'extra_cflags_cc=["-frtti"]',
       'skia_use_egl=true',
