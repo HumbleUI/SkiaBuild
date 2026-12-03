@@ -1,5 +1,5 @@
 diff --git a/include/codec/SkEncodedOrigin.h b/include/codec/SkEncodedOrigin.h
-index 19d083672f..9f4923e147 100644
+index bba5095294..efd7e14e9d 100644
 --- a/include/codec/SkEncodedOrigin.h
 +++ b/include/codec/SkEncodedOrigin.h
 @@ -29,7 +29,9 @@ enum SkEncodedOrigin {
@@ -8,6 +8,17 @@ index 19d083672f..9f4923e147 100644
   */
 -static inline SkMatrix SkEncodedOriginToMatrix(SkEncodedOrigin origin, int w, int h) {
 +static inline SkMatrix SkEncodedOriginToMatrix(SkEncodedOrigin origin, int iw, int ih) {
++    SkScalar w = (SkScalar) iw;
++    SkScalar h = (SkScalar) ih;
+     switch (origin) {
+         case     kTopLeft_SkEncodedOrigin: return SkMatrix::I();
+         case    kTopRight_SkEncodedOrigin: return SkMatrix::MakeAll(-1,  0, w,  0,  1, 0, 0, 0, 1);
+@@ -46,7 +48,9 @@ static inline SkMatrix SkEncodedOriginToMatrix(SkEncodedOrigin origin, int w, in
+ /**
+  * Return a matrix equal to SkEncodedOriginToMatrix(origin, w, h).invert().
+  */
+-static inline SkMatrix SkEncodedOriginToMatrixInverse(SkEncodedOrigin origin, int w, int h) {
++static inline SkMatrix SkEncodedOriginToMatrixInverse(SkEncodedOrigin origin, int iw, int ih) {
 +    SkScalar w = (SkScalar) iw;
 +    SkScalar h = (SkScalar) ih;
      switch (origin) {
