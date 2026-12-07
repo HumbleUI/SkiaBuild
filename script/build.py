@@ -41,8 +41,9 @@ def main():
     'skia_pdf_subset_harfbuzz=true',
     # 'skia_use_icu=true',
     'skia_use_system_icu=false',
-    # PartitionAlloc is on by default for clang since m149. It can replace
-    # malloc in the host process and needs headers that are not in the archive
+    # PartitionAlloc is on by default for clang since m149. Where supported it
+    # builds an allocator shim that overrides malloc, and it needs headers
+    # that are not in the archive
     'skia_use_partition_alloc=false',
     # 'skia_enable_skshaper=true',
     # 'skia_enable_svg=true',
