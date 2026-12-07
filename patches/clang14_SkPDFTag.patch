@@ -1,0 +1,33 @@
+diff --git a/src/pdf/SkPDFTag.cpp b/src/pdf/SkPDFTag.cpp
+index 0186e82d1f..1f15062431 100644
+--- a/src/pdf/SkPDFTag.cpp
++++ b/src/pdf/SkPDFTag.cpp
+@@ -18,7 +18,6 @@
+ #include <algorithm>
+ #include <compare>
+ #include <memory>
+-#include <ranges>
+ #include <utility>
+ #include <vector>
+ 
+@@ -143,7 +142,8 @@ struct SkPDFStructElem {
+                 return;
+             }
+             if (this->empty()) {
+-                fData.emplace(ci, ci);
++                // clang 14 cannot parenthesize-initialize this aggregate.
++                fData = Data{ci, ci};
+                 return;
+             }
+             if (ci < fData->fFirst) {
+@@ -485,7 +485,9 @@ SkPDFIndirectReference SkPDFStructElem::emitStructElem(
+         }
+         if (childSpans.size() > 1) {
+             std::optional<ContentIndex> minFirstAfter;
+-            for (auto&& childSpan : std::views::reverse(childSpans)) {
++            // std::views::reverse does not instantiate with clang 14 and libstdc++ 10/11.
++            for (auto it = childSpans.rbegin(); it != childSpans.rend(); ++it) {
++                auto&& childSpan = *it;
+                 if (childSpan.fContentSpan.empty()) {
+                     // Let empty child spans remain empty
+                     continue;
