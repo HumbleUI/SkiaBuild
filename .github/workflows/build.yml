@@ -18,7 +18,7 @@ permissions:
   contents: write
 
 env:
-  version: m145-f2bc5d570a
+  version: m156-57fd53bed7
   GIT_CONFIG_COUNT: 1
   GIT_CONFIG_KEY_0: advice.defaultBranchName
   GIT_CONFIG_VALUE_0: false
@@ -50,7 +50,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   linux:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         target_machine: ["x64", "arm64"]
@@ -113,7 +113,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   android:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         target_machine: ["arm64", "x64"]
@@ -133,9 +133,9 @@ jobs:
           sudo mkdir -p /opt/android-sdk/cmdline-tools/latest
           sudo mv cmdline-tools/* /opt/android-sdk/cmdline-tools/latest/
           sudo chown -R $USER:$USER /opt/android-sdk
-          echo "y" | /opt/android-sdk/cmdline-tools/latest/bin/sdkmanager "platforms;android-33" "build-tools;33.0.0" "ndk;25.1.8937393"
+          echo "y" | /opt/android-sdk/cmdline-tools/latest/bin/sdkmanager "platforms;android-33" "build-tools;33.0.0" "ndk;27.3.13750724"
       - run: python3 script/checkout.py --version ${{ env.version }} --system android --machine ${{ matrix.target_machine }}
-      - run: python3 script/build.py --version ${{ env.version }} --build-type ${{ matrix.build_type }} --machine ${{ matrix.target_machine }} --system android --ndk /opt/android-sdk/ndk/25.1.8937393
+      - run: python3 script/build.py --version ${{ env.version }} --build-type ${{ matrix.build_type }} --machine ${{ matrix.target_machine }} --system android --ndk /opt/android-sdk/ndk/27.3.13750724
       - run: python3 script/archive.py --version ${{ env.version }} --build-type ${{ matrix.build_type }} --machine ${{ matrix.target_machine }} --system android
       - uses: actions/upload-artifact@v7
         with:
