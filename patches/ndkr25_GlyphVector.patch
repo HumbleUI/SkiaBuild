@@ -1,0 +1,25 @@
+diff --git a/src/text/gpu/GlyphVector.h b/src/text/gpu/GlyphVector.h
+index 4078be64fa..bee1d69b7c 100644
+--- a/src/text/gpu/GlyphVector.h
++++ b/src/text/gpu/GlyphVector.h
+@@ -71,7 +71,8 @@ concept GlyphType = requires(const T& t) {
+ 
+     requires std::is_trivially_destructible_v<T>;
+ 
+-    { t.packedID() } -> std::convertible_to<SkPackedGlyphID>;
++    // NDK r25 libc++ declares std::convertible_to in the synopsis only.
++    requires std::is_convertible_v<decltype(t.packedID()), SkPackedGlyphID>;
+ };
+ 
+ template <typename T, template <typename...> class Template>
+@@ -90,7 +91,9 @@ concept BackendData = requires(T& t,
+ 
+     T::FindStrike(cache, spec);
+     requires is_specialization_of_v<decltype(T::FindStrike(cache, spec)), sk_sp>;
+-    requires std::derived_from<typename decltype(T::FindStrike(cache, spec))::element_type, TextStrikeBase>;
++    // NDK r25 libc++ does not define std::derived_from.
++    requires std::is_base_of_v<TextStrikeBase,
++                               typename decltype(T::FindStrike(cache, spec))::element_type>;
+ 
+     // Must have a makeGlyphFromID that returns a GlyphType
+     { t.makeGlyphFromID(id) } -> GlyphType;

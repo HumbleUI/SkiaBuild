@@ -18,7 +18,7 @@ permissions:
   contents: write
 
 env:
-  version: m145-f2bc5d570a
+  version: m156-57fd53bed7
   GIT_CONFIG_COUNT: 1
   GIT_CONFIG_KEY_0: advice.defaultBranchName
   GIT_CONFIG_VALUE_0: false
